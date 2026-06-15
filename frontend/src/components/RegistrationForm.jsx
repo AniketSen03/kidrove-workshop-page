@@ -80,7 +80,7 @@ const RegistrationForm = () => {
     setSuccess(null);
     
     try {
-      const response = await axios.post('http://localhost:5000/api/enquiry', formData);
+      const response = await axios.post('https://kidrove-workshop-page-fijt.vercel.app/api/enquiry', formData);
       
       if (response.data.success) {
         setSuccess(response.data.message);
@@ -102,7 +102,7 @@ const RegistrationForm = () => {
           setSubmitError(error.response.data.error || 'Something went wrong. Please try again.');
         }
       } else {
-        setSubmitError('Unable to connect to server. Please make sure backend is running on port 5000');
+        setSubmitError('Unable to connect to server.');
       }
     } finally {
       setLoading(false);
